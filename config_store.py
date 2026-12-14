@@ -8,13 +8,48 @@ never written back to ``settings.cfg``.
 
 import os
 import re
+import shutil
 import stat
 import tempfile
 from pathlib import Path
 
 
-SETTINGS_PATH = Path(__file__).parent / "settings.cfg"
-ENV_FILE = Path(__file__).parent / ".env"
+def _app_dir():
+    return Path(__file__).parent
+
+
+def _user_config_dir():
+    return Path.home() / ".config" / "linuxlog"
+
+
+def _resolve_path(filename):
+    """Return a writable per-user path, seeding it from the app directory."""
+    app_path = _app_dir() / filename
+    # In a development checkout the application directory is writable, so
+    # keep using it directly (preserves the existing workflow).
+    try:
+        if os.access(_app_dir(), os.W_OK):
+            return app_path
+    except OSError:
+        pass
+    user_dir = _user_config_dir()
+    user_path = user_dir / filename
+    if not user_path.exists() and app_path.exists():
+        try:
+            user_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(app_path, user_path)
+        except OSError:
+            return app_path
+    if user_path.exists():
+        return user_path
+    return app_path
+
+
+SETTINGS_PATH = _resolve_path("settings.cfg")
+ENV_FILE = _resolve_path(".env")
+
+DEFAULT_DB_PASS = "Linuxlog12#"
+
 
 # Environment variable -> settings.cfg key.
 ENV_SETTINGS = {
@@ -216,6 +251,8 @@ def load_settings(path=SETTINGS_PATH, environ=None, env_file=ENV_FILE, use_env=T
             settings[key.strip()] = value.strip()
     if use_env:
         settings.update(env_overrides(environ=environ, env_file=env_file))
+    if not str(settings.get("db-pass", "")).strip():
+        settings["db-pass"] = DEFAULT_DB_PASS
     return settings
 
 

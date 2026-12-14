@@ -6384,13 +6384,14 @@ if __name__ == '__main__':
 
     settingsDict.update(config_store.load_settings())
     for problem in config_store.validate_settings(settingsDict):
-        logger.warning("Configuration problem: %s", problem)
+        logger.warning(f"Configuration problem: ", problem)
 
     from app_context import AppContext
     app_context = AppContext(settings=settingsDict)
 
     ####
-    os.environ["QT_QPA_PLATFORM"] = "xcb"
+    if settingsDict["window-mode"] == "xcb":
+        os.environ["QT_QPA_PLATFORM"] = "xcb"
     app = QApplication(sys.argv)
     app.setApplicationName("LinuxLog")
     app.setApplicationDisplayName("LinuxLog")
@@ -6399,7 +6400,7 @@ if __name__ == '__main__':
     settingsDict.update({"app":app})
     app_context.app = app
     flag = 1
-    if settingsDict['my-call'] == "":
+    if not str(settingsDict.get('my-call', '')).strip():
         hello_window = hello_window(table_columns)
 
     else:
@@ -6524,7 +6525,7 @@ if __name__ == '__main__':
             logForm.single_splitters = (main_splitter, left_col, right_col)
 
         about_window = About_window("LinuxLog",
-                                    "Version: " + APP_VERSION + "<br><a href='https://github.com/bastonc/linuxlog-2_5#linuxlog----ham-logger-for-amateur-radio-station'>LinuxLog on GitHub</a><br>Baston Sergey<br>UR4LGA<br>bastonsv@gmail.com")
+                                    "Version: " + APP_VERSION + "<br><a href='https://github.com/bastonc/linuxlog_refactoring'>LinuxLog on GitHub</a><br>Baston Sergey<br>UR4LGA<br>bastonsv@gmail.com")
         env_dict = {
             "APP_VERSION": APP_VERSION
         }

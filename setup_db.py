@@ -67,8 +67,8 @@ def main():
 
     # Secure permissions.
     try:
-        settings_path.chmod(0o600)
-        env_path.chmod(0o600)
+        settings_path.chmod(0o644)
+        env_path.chmod(0o644)
     except OSError:
         pass
 

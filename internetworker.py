@@ -30,7 +30,7 @@ import main
 
 
 UPDATE_REPOSITORY_HOST = "github.com"
-UPDATE_REPOSITORY_PATH = "/bastonc/LinLog-unstable.git"
+UPDATE_REPOSITORY_PATH = "/bastonc/linuxlog_refactoring.git"
 logger = logging.getLogger(__name__)
 
 
