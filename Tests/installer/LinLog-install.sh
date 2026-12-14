@@ -1,6 +1,6 @@
 #!/bin/bash
 name_app='linlog'
-git_path='https://github.com/bastonc/LinLog-unstable.git'
+git_path='https://github.com/bastonc/linuxlog_refactoring.git'
 de=$XDG_CURRENT_DESKTOP
 #echo $de
 dist=`cat /etc/*release | grep -w NAME`

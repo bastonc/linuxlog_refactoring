@@ -2,7 +2,6 @@
 help_system.py-old
 __pycache__/
 .env
-readme.md
 image/*
 !image/.gitkeep
 *.adi
